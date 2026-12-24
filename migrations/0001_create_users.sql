@@ -1,0 +1,7 @@
+CREATE TABLE users (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	campus TEXT NOT NULL,
+	year TEXT NOT NULL,
+	name TEXT NOT NULL,
+	UNIQUE (campus, year, name)
+);

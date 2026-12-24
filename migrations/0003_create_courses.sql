@@ -1,0 +1,7 @@
+CREATE TABLE courses (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	title TEXT NOT NULL,
+	instructor TEXT NOT NULL,
+	capacity INTEGER NOT NULL CHECK (capacity >= 0),
+	details TEXT NOT NULL
+);

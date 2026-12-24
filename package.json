@@ -13,10 +13,10 @@
     "test:unit": "vitest",
     "test:e2e": "playwright test",
     "test": "vitest --run && pnpm run test:e2e",
-    "db:migrate:local": "cf d1 migrations apply fd4cfca9-b4ef-4155-8ba0-ae625f5a6619 --local",
-    "db:migrate": "cf d1 migrations apply fd4cfca9-b4ef-4155-8ba0-ae625f5a6619",
-    "db:seed": "cf d1 raw fd4cfca9-b4ef-4155-8ba0-ae625f5a6619 --local --sql \"$(cat seeds/seed.sql)\"",
-    "e2e:serve": "cf d1 migrations apply fd4cfca9-b4ef-4155-8ba0-ae625f5a6619 --local --persist-to .cloudflare/e2e-state && cf d1 raw fd4cfca9-b4ef-4155-8ba0-ae625f5a6619 --local --persist-to .cloudflare/e2e-state --sql \"$(cat seeds/e2e.sql)\" && pnpm run build && STATE_PATH=.cloudflare/e2e-state vite preview --host 127.0.0.1 --port 4173"
+    "db:migrate:local": "cf d1 migrations apply $npm_package_config_databaseId --local",
+    "db:migrate": "cf d1 migrations apply $npm_package_config_databaseId",
+    "db:seed": "cf d1 raw $npm_package_config_databaseId --local --sql \"$(cat seeds/seed.sql)\"",
+    "e2e:serve": "cf d1 migrations apply $npm_package_config_databaseId --local --persist-to .cloudflare/e2e-state && cf d1 raw $npm_package_config_databaseId --local --persist-to .cloudflare/e2e-state --sql \"$(cat seeds/e2e.sql)\" && pnpm run build && STATE_PATH=.cloudflare/e2e-state vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
     "hono": "^5.0.5"
@@ -32,5 +32,8 @@
     "typescript": "^6.0.2",
     "vite": "^8.1.2",
     "vitest": "^4.1.12"
+  },
+  "config": {
+    "databaseId": "00000000-0000-4000-8000-000000000000"
   }
 }

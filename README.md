@@ -15,8 +15,21 @@ Run `pnpm check`, `pnpm lint` and `pnpm test` to verify a change.
 
 ## Deployment
 
-Log in once with `pnpm cf auth login`. Then apply any new migrations to the
-production database before deploying:
+Set up a new project once:
+
+1. Log in and create a D1 database:
+
+   ```sh
+   pnpm cf auth login
+   pnpm cf d1 create --name registrations-db
+   ```
+
+2. Replace the placeholder `config.databaseId` in `package.json` with the new
+   database's ID and commit it (database IDs are not required to be secrets). Local data is stored by
+   ID, so run `pnpm db:migrate:local` and `pnpm db:seed` again afterwards.
+
+For every release, apply any new migrations to the production database before
+deploying:
 
 ```sh
 pnpm db:migrate

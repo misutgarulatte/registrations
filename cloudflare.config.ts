@@ -1,4 +1,5 @@
 import { bindings, defineConfig } from "cf/config"
+import packageJson from "./package.json" with { type: "json" }
 import * as entrypoint from "./src/index.tsx" with { type: "cf-worker" }
 
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
     env: {
       ADMIN_API_TOKEN: bindings.secret(),
       DB: bindings.d1({
-        id: "fd4cfca9-b4ef-4155-8ba0-ae625f5a6619",
+        id: packageJson.config.databaseId,
         name: "registrations-db",
       }),
     },

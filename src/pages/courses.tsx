@@ -1,164 +1,17 @@
-import { raw } from "hono/html"
 import type { Child } from "hono/jsx"
-import type { Course, User } from "./repository.ts"
-
-export type Toast = { tone: "success" | "error"; message: string }
+import type { Course, User } from "../repository.ts"
+import {
+  CALENDAR_ICON,
+  CHEVRON_RIGHT_ICON,
+  CLOSE_ICON,
+  Icon,
+  Layout,
+  type Toast,
+} from "./layout.tsx"
 
 const LECTURE_TIMES = ["11:15 – 12:15", "13:30 – 15:30", "15:00 – 18:00"]
-const FONT_URL =
-  "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
-
-const Icon = ({
-  d,
-  class: className,
-  width = 2,
-}: {
-  d: string
-  class: string
-  width?: number
-}) => (
-  <svg viewBox="0 0 24 24" class={className} aria-hidden="true">
-    <path
-      d={d}
-      fill="none"
-      stroke="currentColor"
-      stroke-width={width}
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </svg>
-)
-
-const CLOSE_ICON = "m6 6 12 12M18 6 6 18"
 
 const isFull = (course: Course) => course.current >= course.capacity
-
-const Layout = ({
-  title,
-  centered,
-  toast,
-  children,
-}: {
-  title: string
-  centered?: boolean
-  toast?: Toast
-  children: Child
-}) => (
-  <>
-    {raw("<!doctype html>")}
-    <html lang="ko">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="text-scale" content="scale" />
-        <title>{title}</title>
-        <link rel="icon" href="/favicon.svg" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="" />
-        <link rel="stylesheet" href={FONT_URL} />
-        <link rel="stylesheet" href="/style.css" />
-        <script src="/app.js" defer></script>
-      </head>
-      <body>
-        <main class={centered ? "page page-centered" : "page"}>{children}</main>
-        {toast && (
-          <div
-            class={`toast toast-${toast.tone}`}
-            role={toast.tone === "error" ? "alert" : "status"}
-          >
-            <span>{toast.message}</span>
-            <button type="button" aria-label="알림 닫기" data-dismiss>
-              <Icon d={CLOSE_ICON} class="icon-sm" />
-            </button>
-          </div>
-        )}
-      </body>
-    </html>
-  </>
-)
-
-const Select = ({
-  name,
-  label,
-  placeholder,
-  options,
-  value,
-}: {
-  name: string
-  label: string
-  placeholder: string
-  options: string[]
-  value?: string
-}) => (
-  <label class="label" for={name}>
-    {label}
-    <span class="select">
-      <select class="field" name={name} id={name} required>
-        <option value="">{placeholder}</option>
-        {options.map((option) => (
-          <option value={option} selected={option === value}>
-            {option}
-          </option>
-        ))}
-      </select>
-      <Icon d="m7 9.5 5 5 5-5" class="icon" />
-    </span>
-  </label>
-)
-
-export const LoginPage = ({
-  campuses,
-  years,
-  values,
-  toast,
-}: {
-  campuses: string[]
-  years: string[]
-  values?: { campus: string; year: string; name: string }
-  toast?: Toast
-}) => (
-  <Layout title="로그인 · 수강신청" centered toast={toast}>
-    <h1>
-      수강신청
-      <br />
-      하러가기
-    </h1>
-
-    <form class="stack spaced" method="post" action="/login">
-      <Select
-        name="campus"
-        label="캠퍼스"
-        placeholder="캠퍼스를 선택하세요"
-        options={campuses}
-        value={values?.campus}
-      />
-      <Select
-        name="year"
-        label="학번"
-        placeholder="학번을 선택하세요"
-        options={years}
-        value={values?.year}
-      />
-      <label class="label" for="name">
-        이름
-        <input
-          class="field"
-          type="text"
-          name="name"
-          id="name"
-          value={values?.name}
-          placeholder="이름을 입력하세요"
-          autocomplete="name"
-          spellcheck={false}
-          autocorrect="off"
-          required
-        />
-      </label>
-      <button class="button button-primary spaced" data-pending="로그인 중…">
-        로그인하기
-      </button>
-    </form>
-  </Layout>
-)
 
 const LectureTimes = () => (
   <ul class="times">
@@ -322,13 +175,12 @@ const CourseRow = ({
         </span>
         <span id={`${id}-info`} class="course-info">
           <span>강사 {course.instructor}</span>
-          <span aria-hidden="true">·</span>
           <span>
             정원 {course.current}/{course.capacity}명
           </span>
         </span>
       </span>
-      <Icon d="m9 5 7 7-7 7" class="icon" />
+      <Icon d={CHEVRON_RIGHT_ICON} class="icon" />
     </button>
   )
 }
@@ -428,11 +280,7 @@ export const CoursesPage = ({
         >
           <div class="dialog-body">
             <div class="calendar">
-              <Icon
-                d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
-                class="icon-xl"
-                width={1.8}
-              />
+              <Icon d={CALENDAR_ICON} class="icon-xl" width={1.8} />
             </div>
             <h2 id="availability-title">강의시간을 확인해 주세요</h2>
             <div class="card availability">
@@ -448,19 +296,3 @@ export const CoursesPage = ({
     </Layout>
   )
 }
-
-export const ErrorPage = ({
-  title,
-  message,
-}: {
-  title: string
-  message: string
-}) => (
-  <Layout title="오류 · 수강신청" centered>
-    <h1>{title}</h1>
-    <p class="muted">{message}</p>
-    <a class="button button-primary spaced" href="/">
-      처음으로 돌아가기
-    </a>
-  </Layout>
-)

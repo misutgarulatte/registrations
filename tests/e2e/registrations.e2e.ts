@@ -79,7 +79,7 @@ test("unauthenticated users are redirected to login", async ({ page }) => {
   await page.goto("/")
 
   await expect(page).toHaveURL("/login")
-  await expect(page).toHaveTitle("로그인 · 수강신청")
+  await expect(page).toHaveTitle("로그인 | 수강신청")
 })
 
 test("login form exposes seeded choices and enforces required fields", async ({

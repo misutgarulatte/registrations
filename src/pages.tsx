@@ -116,7 +116,7 @@ export const LoginPage = ({
   values?: { campus: string; year: string; name: string }
   toast?: Toast
 }) => (
-  <Layout title="로그인 · 수강신청" centered toast={toast}>
+  <Layout title="로그인 | 수강신청" centered toast={toast}>
     <h1>
       수강신청
       <br />
@@ -322,7 +322,6 @@ const CourseRow = ({
         </span>
         <span id={`${id}-info`} class="course-info">
           <span>강사 {course.instructor}</span>
-          <span aria-hidden="true">·</span>
           <span>
             정원 {course.current}/{course.capacity}명
           </span>
@@ -456,7 +455,7 @@ export const ErrorPage = ({
   title: string
   message: string
 }) => (
-  <Layout title="오류 · 수강신청" centered>
+  <Layout title="오류 | 수강신청" centered>
     <h1>{title}</h1>
     <p class="muted">{message}</p>
     <a class="button button-primary spaced" href="/">

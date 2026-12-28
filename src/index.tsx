@@ -4,7 +4,10 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie"
 import { csrf } from "hono/csrf"
 import { HTTPException } from "hono/http-exception"
 import { addUsers } from "./add-users.ts"
-import { CoursesPage, ErrorPage, LoginPage, type Toast } from "./pages.tsx"
+import { CoursesPage } from "./pages/courses.tsx"
+import { ErrorPage } from "./pages/error.tsx"
+import type { Toast } from "./pages/layout.tsx"
+import { LoginPage } from "./pages/login.tsx"
 import {
   CourseCapacityExceededError,
   CourseNotFoundError,

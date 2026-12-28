@@ -128,6 +128,8 @@ h2 {
 
 .page-centered {
   justify-content: center;
+  /* Sit slightly above center, which looks more balanced than exact centering. */
+  padding-bottom: 4rem;
 }
 
 .spaced {
